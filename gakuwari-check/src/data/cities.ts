@@ -23,7 +23,7 @@ export const cities: City[] = [
   },
   {
     id: "venice",
-    nameJp: "ヴェネチィア",
+    nameJp: "ヴェネツィア",
     flag: "🇮🇹",
   },
 ];

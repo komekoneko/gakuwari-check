@@ -1,5 +1,12 @@
 import { cities } from "./data/cities";
 import { spots } from "./data/spots";
+import type { Judgement } from "./types/index" 
+
+const judgementLabel: Record<Judgement, string>= {
+    available: '○',
+    conditional: '△',
+    unavailable: '×'
+};
 
 function App() {
   return (
@@ -8,7 +15,7 @@ function App() {
         <li key={city.id}>
           {city.flag} {city.nameJp}
           <ul>{spots.filter((spot) => city.id === spot.city).map((spot) => (
-            <li key={spot.id}>{spot.nameJp}</li>
+            <li key={spot.id}>{spot.nameJp} {judgementLabel[spot.judgement]}</li>
           ))}</ul>
         </li>
       ))}
