@@ -1,7 +1,24 @@
-export type CityId = "london" | "paris" | "rome" | "venice" | "barcelona";
-export type Judgement = "available" | "conditional" | "unavailable";
+export type CityId = 'london' | 'paris' | 'rome' | 'venice' | 'barcelona';
+export type Judgement = 'available' | 'conditional' | 'unavailable';
+export type Currency = 'EUR' | 'GBP';
+
 export type City = {
+  id: CityId;
   nameJp: string;
-  id: CityId;   
   flag: string;
+};
+
+export type Spot = {
+  id: string;
+  nameJp: string;
+  aliases: string[];
+  city: CityId;
+  judgement: Judgement;
+  regularPrice: number;
+  studentPrice?: number;
+  currency: Currency;
+  requirements: string[];
+  condition?: string;
+  officialUrl: string;
+  checkedAt: string;
 };
