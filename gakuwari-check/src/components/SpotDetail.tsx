@@ -22,6 +22,12 @@ const SpotDetail = ({ spot }: SpotDetailProps) => {
         必要な物：
         {spot.requirements.length === 0 ? "不要" : spot.requirements.join("、")}
       </p>
+      {spot.condition && <p>{spot.condition}</p>}ï
+      <a href={spot.officialUrl} target="_blank" rel="noopener noreferrer">
+        公式サイト
+      </a>
+      <p>確認日：{spot.checkedAt}</p>
+      <p>最新の情報は公式サイトで確認してください</p>
     </>
   );
 };
