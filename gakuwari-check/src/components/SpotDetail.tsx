@@ -18,6 +18,10 @@ const SpotDetail = ({ spot }: SpotDetailProps) => {
       {spot.studentPrice !== undefined && (
         <p>学生料金：{formatPrice(spot.studentPrice, spot.currency)}</p>
       )}
+      <p>
+        必要な物：
+        {spot.requirements.length === 0 ? "不要" : spot.requirements.join("、")}
+      </p>
     </>
   );
 };
