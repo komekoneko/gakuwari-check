@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { cities } from "./data/cities";
 import { spots } from "./data/spots";
-import type { Judgement, Spot } from "./types/index";
+import type { Spot } from "./types/index";
+import  judgementLabel  from "./constants";
+import  SpotDetail from "./components/SpotDetail"
 
-const judgementLabel: Record<Judgement, string> = {
-  available: "○",
-  conditional: "△",
-  unavailable: "×",
-};
 
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
@@ -30,7 +27,7 @@ function App() {
         ))}
       </ul>
       <div>
-        {selectedSpot && <p>{selectedSpot.nameJp}</p>}
+        {selectedSpot && <SpotDetail spot={selectedSpot} />}
       </div>
     </div>
   );
