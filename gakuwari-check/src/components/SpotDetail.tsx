@@ -4,17 +4,22 @@ import { judgementText } from "../constants";
 import formatPrice from "../utils";
 
 type SpotDetailProps = {
-    spot: Spot;
-}
+  spot: Spot;
+};
 
 const SpotDetail = ({ spot }: SpotDetailProps) => {
-    return(
-        <>
-        <h2>{spot.nameJp}</h2>
-        <p>{judgementLabel[spot.judgement]} {judgementText[spot.judgement]}</p>
-        <p>{formatPrice(spot.regularPrice, spot.currency)}</p>
-        </>
-    );
-}
+  return (
+    <>
+      <h2>{spot.nameJp}</h2>
+      <p>
+        {judgementLabel[spot.judgement]} {judgementText[spot.judgement]}
+      </p>
+      <p>通常料金：{formatPrice(spot.regularPrice, spot.currency)}</p>
+      {spot.studentPrice !== undefined && (
+        <p>学生料金：{formatPrice(spot.studentPrice, spot.currency)}</p>
+      )}
+    </>
+  );
+};
 
 export default SpotDetail;
