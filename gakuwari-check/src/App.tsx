@@ -1,43 +1,56 @@
 import { useState } from "react";
 import { cities } from "./data/cities";
 import { spots } from "./data/spots";
-import type { Spot } from "./types/index";
-import  judgementLabel  from "./constants";
-import  SpotDetail from "./components/SpotDetail"
-
+import type { Spot } from "./types";
+import judgementLabel from "./constants";
+import SpotDetail from "./components/SpotDetail";
 
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
   const [query, setQuery] = useState("");
 
-  const results = spots.filter((spot) => {
-    return(
-    spot.nameJp.includes(query) || spot.aliases.some((alias) => alias.includes(query))
-    )
-  })
+  const results = spots.filter(
+    (spot) =>
+      spot.nameJp.includes(query) ||
+      spot.aliases.some((alias) => alias.includes(query))
+  );
+
   return (
     <div>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="観光名所を検索" />
-        <p>{results.length}</p>
-      <ul>
-        {cities.map((city) => (
-          <li key={city.id}>
-            {city.flag} {city.nameJp}
-            <ul>
-              {spots
-                .filter((spot) => city.id === spot.city)
-                .map((spot) => (
-                  <li key={spot.id} onClick={() => setSelectedSpot(spot)}>
-                    {spot.nameJp} {judgementLabel[spot.judgement]}
-                  </li>
-                ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <div>
-        {selectedSpot && <SpotDetail spot={selectedSpot} />}
-      </div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="観光名所を検索"
+      />
+
+      {query === "" ? (
+        <ul>
+          {cities.map((city) => (
+            <li key={city.id}>
+              {city.flag} {city.nameJp}
+              <ul>
+                {spots
+                  .filter((spot) => city.id === spot.city)
+                  .map((spot) => (
+                    <li key={spot.id} onClick={() => setSelectedSpot(spot)}>
+                      {spot.nameJp} {judgementLabel[spot.judgement]}
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      ) : results.length === 0 ? (
+        <p>この観光名所はまだ登録されていません</p>
+      ) : (
+        <ul>
+          {results.map((spot) => (
+            <li key={spot.id} onClick={() => setSelectedSpot(spot)}>{judgementLabel[spot.judgement]} {spot.nameJp}</li>
+          ))}
+        </ul>
+      )}
+
+      <div>{selectedSpot && <SpotDetail spot={selectedSpot} />}</div>
     </div>
   );
 }
