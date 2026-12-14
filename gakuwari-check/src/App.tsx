@@ -21,27 +21,38 @@ function App() {
     .at(-1);
 
   return (
-    <div>
-      <header>
-        <h1>ヨーロッパ学割チェッカー</h1> <p>最終更新日：{lastUpdated}</p>
+    <div className="app">
+      <header className="header">
+        <h1>ヨーロッパ学割チェッカー</h1>
+        <p className="last-updated">最終更新日：{lastUpdated}</p>
       </header>
       <input
+        className="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="観光名所を検索"
       />
 
       {query === "" ? (
-        <ul>
+        <ul className="city-list">
           {cities.map((city) => (
-            <li key={city.id}>
-              {city.flag} {city.nameJp}
-              <ul>
+            <li key={city.id} className="city">
+              <span className="city-name">
+                {city.flag} {city.nameJp}
+              </span>
+              <ul className="spot-list">
                 {spots
                   .filter((spot) => city.id === spot.city)
                   .map((spot) => (
-                    <li key={spot.id} onClick={() => setSelectedSpot(spot)}>
-                      {spot.nameJp} {judgementLabel[spot.judgement]}
+                    <li
+                      key={spot.id}
+                      className="spot-item"
+                      onClick={() => setSelectedSpot(spot)}
+                    >
+                      {spot.nameJp}
+                      <span className={`badge badge-${spot.judgement}`}>
+                        {judgementLabel[spot.judgement]}
+                      </span>
                     </li>
                   ))}
               </ul>
@@ -49,18 +60,25 @@ function App() {
           ))}
         </ul>
       ) : results.length === 0 ? (
-        <p>この観光名所はまだ登録されていません</p>
+        <p className="not-found">この観光名所はまだ登録されていません</p>
       ) : (
-        <ul>
+        <ul className="spot-list">
           {results.map((spot) => (
-            <li key={spot.id} onClick={() => setSelectedSpot(spot)}>
-              {judgementLabel[spot.judgement]} {spot.nameJp}
+            <li
+              key={spot.id}
+              className="spot-item"
+              onClick={() => setSelectedSpot(spot)}
+            >
+              {spot.nameJp}
+              <span className={`badge badge-${spot.judgement}`}>
+                {judgementLabel[spot.judgement]}
+              </span>
             </li>
           ))}
         </ul>
       )}
 
-      <div>{selectedSpot && <SpotDetail spot={selectedSpot} />}</div>
+      {selectedSpot && <SpotDetail spot={selectedSpot} />}
     </div>
   );
 }
