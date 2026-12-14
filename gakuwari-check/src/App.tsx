@@ -12,11 +12,19 @@ function App() {
   const results = spots.filter(
     (spot) =>
       spot.nameJp.includes(query) ||
-      spot.aliases.some((alias) => alias.includes(query))
+      spot.aliases.some((alias) => alias.includes(query)),
   );
+
+  const lastUpdated = spots
+    .map((spot) => spot.checkedAt)
+    .sort()
+    .at(-1);
 
   return (
     <div>
+      <header>
+        <h1>ヨーロッパ学割チェッカー</h1> <p>最終更新日：{lastUpdated}</p>
+      </header>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -45,7 +53,9 @@ function App() {
       ) : (
         <ul>
           {results.map((spot) => (
-            <li key={spot.id} onClick={() => setSelectedSpot(spot)}>{judgementLabel[spot.judgement]} {spot.nameJp}</li>
+            <li key={spot.id} onClick={() => setSelectedSpot(spot)}>
+              {judgementLabel[spot.judgement]} {spot.nameJp}
+            </li>
           ))}
         </ul>
       )}
