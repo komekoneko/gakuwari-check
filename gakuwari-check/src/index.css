@@ -44,7 +44,9 @@ body {
   border-radius: 999px;
   background: #fff;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .search:focus {
@@ -211,4 +213,36 @@ body {
 .note {
   font-size: 0.8rem;
   color: #888;
+}
+
+/* 都市ナビ */
+.city-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 16px;
+  padding-bottom: 4px;
+}
+
+.city-nav a {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e5e2da;
+  color: #2b2b2b;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.city-nav a:hover {
+  background: #faf8f3;
+  border-color: #ccc;
+}
+
+html {
+  scroll-behavior: smooth;
 }
