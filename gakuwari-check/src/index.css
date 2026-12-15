@@ -246,3 +246,15 @@ body {
 html {
   scroll-behavior: smooth;
 }
+.badge-free {
+  width: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: #1f6feb;
+}
+
+.judgement-free {
+  background: #e7f0fe;
+  color: #1a56c4;
+}

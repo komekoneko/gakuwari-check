@@ -65,7 +65,7 @@ export const spots: Spot[] = [
   },
   {
     id: "gallerie-accademia",
-    nameJp: "アカデミア美術館",
+    nameJp: "アカデミア美術館（ヴェネツィア）",
     aliases: [
       "ヴェネツィア・アカデミア美術館",
       "Gallerie dell'Accademia",

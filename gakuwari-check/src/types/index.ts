@@ -1,5 +1,5 @@
 export type CityId = 'london' | 'paris' | 'rome' | 'venice' | 'barcelona';
-export type Judgement = 'available' | 'conditional' | 'unavailable';
+export type Judgement = 'available' | 'conditional' | 'unavailable' | 'free';
 export type Currency = 'EUR' | 'GBP';
 
 export type City = {
