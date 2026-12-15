@@ -34,31 +34,42 @@ function App() {
       />
 
       {query === "" ? (
-        <ul className="city-list">
-          {cities.map((city) => (
-            <li key={city.id} className="city">
-              <span className="city-name">
-                {city.flag} {city.nameJp}
-              </span>
-              <ul className="spot-list">
-                {spots
-                  .filter((spot) => city.id === spot.city)
-                  .map((spot) => (
-                    <li
-                      key={spot.id}
-                      className="spot-item"
-                      onClick={() => setSelectedSpot(spot)}
-                    >
-                      {spot.nameJp}
-                      <span className={`badge badge-${spot.judgement}`}>
-                        {judgementLabel[spot.judgement]}
-                      </span>
-                    </li>
-                  ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        <>
+          <nav className="city-nav">
+            {cities.map((city) => {
+              return (
+                <a href={`#${city.id}`} key={city.id}>
+                  {city.flag} {city.nameJp}
+                </a>
+              );
+            })}
+          </nav>
+          <ul className="city-list">
+            {cities.map((city) => (
+              <li key={city.id} id={city.id} className="city">
+                <span className="city-name">
+                  {city.flag} {city.nameJp}
+                </span>
+                <ul className="spot-list">
+                  {spots
+                    .filter((spot) => city.id === spot.city)
+                    .map((spot) => (
+                      <li
+                        key={spot.id}
+                        className="spot-item"
+                        onClick={() => setSelectedSpot(spot)}
+                      >
+                        {spot.nameJp}
+                        <span className={`badge badge-${spot.judgement}`}>
+                          {judgementLabel[spot.judgement]}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : results.length === 0 ? (
         <p className="not-found">この観光名所はまだ登録されていません</p>
       ) : (
