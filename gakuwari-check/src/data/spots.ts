@@ -1,20 +1,20 @@
-import type { Spot } from '../types';
+import type { Spot } from "../types";
 
 export const spots: Spot[] = [
-    {
-      id: 'colosseum',
-      nameJp: 'コロッセオ',
-      aliases: ["コロッセウム","Colosseum","Colosseo"],
-      city: 'rome',
-      judgement: 'unavailable',
-      regularPrice: 18,
-      currency: 'EUR',
-      requirements: [],
-      condition: "学割はEU市民（18〜25歳）のみが対象で、日本人は対象外です。",
-      officialUrl: "https://colosseo.it/en/",
-      checkedAt: "2026-11-20"
-    },
-     {
+  {
+    id: "colosseum",
+    nameJp: "コロッセオ",
+    aliases: ["コロッセウム", "Colosseum", "Colosseo"],
+    city: "rome",
+    judgement: "unavailable",
+    regularPrice: 18,
+    currency: "EUR",
+    requirements: [],
+    condition: "学割はEU市民（18〜25歳）のみが対象で、日本人は対象外です。",
+    officialUrl: "https://colosseo.it/en/",
+    checkedAt: "2026-11-20",
+  },
+  {
     id: "pantheon",
     nameJp: "パンテオン",
     aliases: ["Pantheon", "サンタ・マリア・アド・マルティレス"],
@@ -30,14 +30,21 @@ export const spots: Spot[] = [
   {
     id: "vatican-museums",
     nameJp: "バチカン美術館",
-    aliases: ["ヴァチカン美術館", "バチカン博物館", "システィーナ礼拝堂", "Vatican Museums", "Musei Vaticani"],
+    aliases: [
+      "ヴァチカン美術館",
+      "バチカン博物館",
+      "システィーナ礼拝堂",
+      "Vatican Museums",
+      "Musei Vaticani",
+    ],
     city: "rome",
     judgement: "conditional",
     regularPrice: 20,
     studentPrice: 10,
     currency: "EUR",
     requirements: ["学生証"],
-    condition: "25歳以下の学生のみ対象です。オンライン予約の場合は別途5ユーロかかります。",
+    condition:
+      "25歳以下の学生のみ対象です。オンライン予約の場合は別途5ユーロかかります。",
     officialUrl: "https://www.museivaticani.va",
     checkedAt: "2026-11-20",
   },
@@ -51,14 +58,19 @@ export const spots: Spot[] = [
     studentPrice: 15,
     currency: "EUR",
     requirements: ["学生証", "パスポート"],
-    condition: "15〜25歳の学生のみ対象です。サン・マルコ広場の美術館共通券の料金です。",
+    condition:
+      "15〜25歳の学生のみ対象です。サン・マルコ広場の美術館共通券の料金です。",
     officialUrl: "https://palazzoducale.visitmuve.it/en/",
     checkedAt: "2026-11-20",
   },
   {
     id: "gallerie-accademia",
     nameJp: "アカデミア美術館",
-    aliases: ["ヴェネツィア・アカデミア美術館", "Gallerie dell'Accademia", "Accademia"],
+    aliases: [
+      "ヴェネツィア・アカデミア美術館",
+      "Gallerie dell'Accademia",
+      "Accademia",
+    ],
     city: "venice",
     judgement: "unavailable",
     regularPrice: 20,
@@ -68,7 +80,7 @@ export const spots: Spot[] = [
     officialUrl: "https://www.gallerieaccademia.it/en/",
     checkedAt: "2026-11-20",
   },
-    // ===== ロンドン =====
+  // ===== ロンドン =====
   {
     id: "british-museum",
     nameJp: "大英博物館",
@@ -78,7 +90,8 @@ export const spots: Spot[] = [
     regularPrice: 0,
     currency: "GBP",
     requirements: [],
-    condition: "入場無料なので学割は不要です。混雑時に備えて事前予約がおすすめです。",
+    condition:
+      "入場無料なので学割は不要です。混雑時に備えて事前予約がおすすめです。",
     officialUrl: "https://www.britishmuseum.org/visit",
     checkedAt: "2026-12-15",
   },
@@ -92,8 +105,10 @@ export const spots: Spot[] = [
     studentPrice: 30.3,
     currency: "GBP",
     requirements: ["学生証"],
-    condition: "16歳以上で、学校に通っている学生が対象です。日本の高校、大学・専門学校の学生証で大丈夫です（通信制や社会人向けの講座などは対象外の場合があります）。",
-    officialUrl: "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/",
+    condition:
+      "16歳以上で、学校に通っている学生が対象です。日本の高校、大学・専門学校の学生証で大丈夫です（通信制や社会人向けの講座などは対象外の場合があります）。",
+    officialUrl:
+      "https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/",
     checkedAt: "2026-12-15",
   },
   {
@@ -106,7 +121,7 @@ export const spots: Spot[] = [
     studentPrice: 24,
     currency: "GBP",
     requirements: ["学生証"],
-    condition: "顔写真付きの学生証が必要です（ISICも可）。",
+    condition: "顔写真付きの学生証が必要です。",
     officialUrl: "https://www.stpauls.co.uk/visit",
     checkedAt: "2026-12-15",
   },
@@ -120,8 +135,10 @@ export const spots: Spot[] = [
     studentPrice: 29,
     currency: "GBP",
     requirements: ["学生証"],
-    condition: "学生は65歳以上と同じ割引料金になります。料金は時期によって変わります。",
-    officialUrl: "https://www.westminster-abbey.org/visit-us/prices-and-entry-times",
+    condition:
+      "学生は65歳以上と同じ割引料金になります。料金は時期によって変わります。",
+    officialUrl:
+      "https://www.westminster-abbey.org/visit-us/prices-and-entry-times",
     checkedAt: "2026-12-15",
   },
 
@@ -135,7 +152,8 @@ export const spots: Spot[] = [
     regularPrice: 32,
     currency: "EUR",
     requirements: [],
-    condition: "無料になるのはEEA（EU＋3か国）の国籍か在住者の26歳未満のみです。日本人はEEA外の料金になります。",
+    condition:
+      "無料になるのはEEA（EU＋3か国）の国籍か在住者の26歳未満のみです。日本人はEEA外の料金になります。",
     officialUrl: "https://www.louvre.fr/en/visit/hours-admission",
     checkedAt: "2026-12-15",
   },
@@ -149,7 +167,8 @@ export const spots: Spot[] = [
     studentPrice: 18.4,
     currency: "EUR",
     requirements: ["パスポート"],
-    condition: "学割ではなく12〜24歳の年齢割引です。25歳以上は対象外です。料金はエレベーターで頂上まで行く場合です。",
+    condition:
+      "学割ではなく12〜24歳の年齢割引です。25歳以上は対象外です。料金はエレベーターで頂上まで行く場合です。",
     officialUrl: "https://www.toureiffel.paris/en/rates-opening-times",
     checkedAt: "2026-12-15",
   },
@@ -158,12 +177,11 @@ export const spots: Spot[] = [
     nameJp: "オルセー美術館",
     aliases: ["オルセー", "Musée d'Orsay", "Orsay"],
     city: "paris",
-    judgement: "conditional",
+    judgement: "unavailable",
     regularPrice: 16,
-    studentPrice: 11,
     currency: "EUR",
-    requirements: ["パスポート"],
-    condition: "無料はEU市民の18〜25歳のみです。日本人の18〜25歳は、窓口で割引料金になる場合があります。",
+    requirements: [],
+    condition: "無料になるのはEU市民の18〜25歳のみで、日本人は対象外です。",
     officialUrl: "https://www.musee-orsay.fr/en/visit/rates",
     checkedAt: "2026-12-15",
   },
@@ -176,7 +194,8 @@ export const spots: Spot[] = [
     regularPrice: 16,
     currency: "EUR",
     requirements: [],
-    condition: "無料はEU市民の18〜25歳のみで、日本人は対象外です。繁忙期は料金が上がります。",
+    condition:
+      "無料はEU市民の18〜25歳のみで、日本人は対象外です。繁忙期は料金が上がります。",
     officialUrl: "https://www.paris-arc-de-triomphe.fr/en",
     checkedAt: "2026-12-15",
   },
@@ -192,7 +211,8 @@ export const spots: Spot[] = [
     studentPrice: 24,
     currency: "EUR",
     requirements: ["学生証"],
-    condition: "海外の学生も対象です。30歳未満なら学生証がなくても同じ料金になります。",
+    condition:
+      "海外の学生も対象です。30歳未満なら学生証がなくても同じ料金になります。",
     officialUrl: "https://sagradafamilia.org/en/sagrada-familia-ticket",
     checkedAt: "2026-12-15",
   },
@@ -205,8 +225,10 @@ export const spots: Spot[] = [
     regularPrice: 18,
     currency: "EUR",
     requirements: [],
-    condition: "学生割引の設定がありません。割引は子ども（7〜12歳）と65歳以上のみです。",
-    officialUrl: "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
+    condition:
+      "学生割引の設定がありません。割引は子ども（7〜12歳）と65歳以上のみです。",
+    officialUrl:
+      "https://parkguell.barcelona/en/planning-your-visit/prices-and-times",
     checkedAt: "2026-12-15",
   },
   {
@@ -219,7 +241,8 @@ export const spots: Spot[] = [
     studentPrice: 19,
     currency: "EUR",
     requirements: ["学生証"],
-    condition: "どの国の学生証でもOKです。料金は日時によって変わり、窓口で買うと高くなります。",
+    condition:
+      "どの国の学生証でもOKです。料金は日時によって変わり、窓口で買うと高くなります。",
     officialUrl: "https://www.casabatllo.es/en/online-tickets/",
     checkedAt: "2026-12-15",
   },
@@ -234,7 +257,8 @@ export const spots: Spot[] = [
     currency: "EUR",
     requirements: ["学生証"],
     condition: "大学生、または18〜25歳が割引の対象です。",
-    officialUrl: "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
+    officialUrl:
+      "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours",
     checkedAt: "2026-12-15",
   },
-]
+];
