@@ -85,12 +85,12 @@ export const spots: Spot[] = [
     nameJp: "トレヴィの泉",
     aliases: ["トレビの泉", "Trevi Fountain", "Fontana di Trevi"],
     city: "rome",
-    judgement: "unavailable",
-    regularPrice: 2,
+    judgement: "free",
+    regularPrice: 0,
     currency: "EUR",
     requirements: [],
     condition:
-      "広場から見るだけなら無料です。噴水のすぐ近くまで降りるには€2かかり、学割はありません。",
+      "噴水のすぐ近くまで降りるには、9時〜22時は€2かかります（学割なし）。早朝（9時前）と夜（22時以降）は無料で入れます。広場から見るだけならいつでも無料です。",
     officialUrl:
       "https://www.turismoroma.it/en/news/trevi-fountain-new-entry-fee-one-romes-symbols",
     checkedAt: "2026-12-15",
@@ -110,7 +110,7 @@ export const spots: Spot[] = [
     currency: "EUR",
     requirements: [],
     condition:
-      "入場無料です。人気なので、写真を撮るための列ができることがあります。",
+      "入場無料です。横にいる係員（写真撮影も手伝ってくれる人）に€2ほど渡す人もいますが、払わなくても大丈夫です。",
     officialUrl: "https://www.turismoroma.it/en",
     checkedAt: "2026-12-15",
   },
