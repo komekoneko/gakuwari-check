@@ -5,11 +5,13 @@ import formatPrice from "../utils";
 
 type SpotDetailProps = {
   spot: Spot;
+  onClose: () => void;
 };
 
-const SpotDetail = ({ spot }: SpotDetailProps) => {
+const SpotDetail = ({ spot, onClose }: SpotDetailProps) => {
   return (
     <section className="detail">
+      <button className="modal-close" onClick={onClose} aria-label="閉じる">×</button>
       <h2>{spot.nameJp}</h2>
       <p className={`judgement judgement-${spot.judgement}`}>
         {judgementLabel[spot.judgement]} {judgementText[spot.judgement]}

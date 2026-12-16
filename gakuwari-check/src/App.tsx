@@ -89,7 +89,16 @@ function App() {
         </ul>
       )}
 
-      {selectedSpot && <SpotDetail spot={selectedSpot} />}
+      {selectedSpot && (
+        <div className="modal-overlay" onClick={() => setSelectedSpot(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <SpotDetail
+              spot={selectedSpot}
+              onClose={() => setSelectedSpot(null)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
