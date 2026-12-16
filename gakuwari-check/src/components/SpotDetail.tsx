@@ -17,7 +17,11 @@ const SpotDetail = ({ spot, onClose }: SpotDetailProps) => {
         {judgementLabel[spot.judgement]} {judgementText[spot.judgement]}
       </p>
       <p className="price">
-        通常料金：{formatPrice(spot.regularPrice, spot.currency)}
+        {spot.judgement === "free"? (
+        "入場料： 無料"
+        ): (
+        <>通常料金：{formatPrice(spot.regularPrice, spot.currency)}</>
+        )}
       </p>
       {spot.studentPrice !== undefined && (
         <p className="price">
