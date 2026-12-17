@@ -2,8 +2,20 @@ import { useState } from "react";
 import { cities } from "./data/cities";
 import { spots } from "./data/spots";
 import type { Spot } from "./types";
-import judgementLabel from "./constants";
+import judgementLabel, { judgementText } from "./constants";
 import SpotDetail from "./components/SpotDetail";
+import formatPrice from "./utils";
+
+// カードの右側に出す料金
+const cardPrice = (spot: Spot): string => {
+  if (spot.judgement === "free") {
+    return "無料";
+  }
+  if (spot.studentPrice !== undefined) {
+    return `学生 ${formatPrice(spot.studentPrice, spot.currency)}`;
+  }
+  return formatPrice(spot.regularPrice, spot.currency);
+};
 
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
@@ -22,72 +34,98 @@ function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <h1>ヨーロッパ学割チェッカー</h1>
-        <p className="last-updated">最終更新日：{lastUpdated}</p>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <span className="logo">🎓 ヨーロッパ学割チェッカー</span>
+          <span className="last-updated">最終更新 {lastUpdated}</span>
+        </div>
       </header>
-      <input
-        className="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="観光名所を検索"
-      />
 
-      {query === "" ? (
-        <>
-          <nav className="city-nav">
-            {cities.map((city) => {
-              return (
+      <section className="hero">
+        <div className="hero-inner">
+          <h1 className="hero-title">その学割、日本人も使える？</h1>
+          <p className="hero-sub">
+            ヨーロッパ5都市の観光名所を、日本人学生の目線でチェック
+          </p>
+          <div className="search-box">
+            <span className="search-icon">🔍</span>
+            <input
+              className="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="観光名所を検索（例：コロッセオ、Louvre）"
+            />
+          </div>
+        </div>
+      </section>
+
+      <main className="main">
+        {query === "" ? (
+          <>
+            <nav className="city-nav">
+              {cities.map((city) => (
                 <a href={`#${city.id}`} key={city.id}>
                   {city.flag} {city.nameJp}
                 </a>
-              );
-            })}
-          </nav>
-          <ul className="city-list">
-            {cities.map((city) => (
-              <li key={city.id} id={city.id} className="city">
-                <span className="city-name">
-                  {city.flag} {city.nameJp}
-                </span>
-                <ul className="spot-list">
-                  {spots
-                    .filter((spot) => city.id === spot.city)
-                    .map((spot) => (
-                      <li
-                        key={spot.id}
-                        className="spot-item"
-                        onClick={() => setSelectedSpot(spot)}
-                      >
-                        {spot.nameJp}
-                        <span className={`badge badge-${spot.judgement}`}>
-                          {judgementLabel[spot.judgement]}
-                        </span>
-                      </li>
-                    ))}
-                </ul>
+              ))}
+            </nav>
+            <ul className="city-list">
+              {cities.map((city) => {
+                const citySpots = spots.filter(
+                  (spot) => city.id === spot.city,
+                );
+                return (
+                  <li key={city.id} id={city.id} className="city">
+                    <h2 className="city-heading">
+                      {city.flag} {city.nameJp}
+                      <span className="city-count">{citySpots.length}件</span>
+                    </h2>
+                    <ul className="spot-grid">
+                      {citySpots.map((spot) => (
+                        <li
+                          key={spot.id}
+                          className="spot-card"
+                          onClick={() => setSelectedSpot(spot)}
+                        >
+                          <div className="spot-card-main">
+                            <span className="spot-name">{spot.nameJp}</span>
+                            <span className={`badge badge-${spot.judgement}`}>
+                              {judgementLabel[spot.judgement]}{" "}
+                              {judgementText[spot.judgement]}
+                            </span>
+                          </div>
+                          <span className="spot-price">{cardPrice(spot)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : results.length === 0 ? (
+          <p className="not-found">この観光名所はまだ登録されていません</p>
+        ) : (
+          <ul className="spot-grid">
+            {results.map((spot) => (
+              <li
+                key={spot.id}
+                className="spot-card"
+                onClick={() => setSelectedSpot(spot)}
+              >
+                <div className="spot-card-main">
+                  <span className="spot-name">{spot.nameJp}</span>
+                  <span className={`badge badge-${spot.judgement}`}>
+                    {judgementLabel[spot.judgement]}{" "}
+                    {judgementText[spot.judgement]}
+                  </span>
+                </div>
+                <span className="spot-price">{cardPrice(spot)}</span>
               </li>
             ))}
           </ul>
-        </>
-      ) : results.length === 0 ? (
-        <p className="not-found">この観光名所はまだ登録されていません</p>
-      ) : (
-        <ul className="spot-list">
-          {results.map((spot) => (
-            <li
-              key={spot.id}
-              className="spot-item"
-              onClick={() => setSelectedSpot(spot)}
-            >
-              {spot.nameJp}
-              <span className={`badge badge-${spot.judgement}`}>
-                {judgementLabel[spot.judgement]}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+        )}
+      </main>
 
       {selectedSpot && (
         <div className="modal-overlay" onClick={() => setSelectedSpot(null)}>
