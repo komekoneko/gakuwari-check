@@ -5,6 +5,7 @@ import type { Spot } from "./types";
 import judgementLabel, { judgementText } from "./constants";
 import SpotDetail from "./components/SpotDetail";
 import formatPrice from "./utils";
+import { photos } from "./data/photos";
 
 // カードの右側に出す料金
 const cardPrice = (spot: Spot): string => {
@@ -87,6 +88,9 @@ function App() {
                           className="spot-card"
                           onClick={() => setSelectedSpot(spot)}
                         >
+                          {photos[spot.id] && (
+                            <img className="spot-photo" src={photos[spot.id].src} alt={spot.nameJp} loading="lazy" />
+                          )}
                           <div className="spot-card-main">
                             <span className="spot-name">{spot.nameJp}</span>
                             <span className={`badge badge-${spot.judgement}`}>

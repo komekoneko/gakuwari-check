@@ -1,6 +1,12 @@
 export type CityId = 'london' | 'paris' | 'rome' | 'venice' | 'barcelona';
 export type Judgement = 'available' | 'conditional' | 'unavailable' | 'free';
 export type Currency = 'EUR' | 'GBP';
+export type Photo = {
+  src: string;
+  author: string;
+  license: string;
+  sourceUrl: string
+}
 
 export type City = {
   id: CityId;
