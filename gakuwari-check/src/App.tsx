@@ -18,6 +18,9 @@ const cardPrice = (spot: Spot): string => {
   return formatPrice(spot.regularPrice, spot.currency);
 };
 
+const cityFlag = (spot: Spot) =>
+  cities.find((city) => city.id === spot.city)?.flag;
+
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
   const [query, setQuery] = useState("");
@@ -56,6 +59,23 @@ function App() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
             />
+            {query !== "" && results.length > 0 && (
+              <ul className="suggestions">
+                {results.slice(0, 5).map((spot) => (
+                  <li
+                    key={spot.id}
+                    className="suggestion"
+                    onClick={() => setSelectedSpot(spot)}
+                  >
+                    <span className="suggestion-flag">{cityFlag(spot)}</span>
+                    <span className="suggestion-name">{spot.nameJp}</span>
+                    <span className={`badge badge-${spot.judgement}`}>
+                      {judgementLabel[spot.judgement]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
