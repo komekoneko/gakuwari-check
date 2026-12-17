@@ -2,6 +2,7 @@ import type { Spot } from "../types";
 import judgementLabel from "../constants";
 import { judgementText } from "../constants";
 import formatPrice from "../utils";
+import { photos } from "../data/photos";
 
 type SpotDetailProps = {
   spot: Spot;
@@ -9,18 +10,32 @@ type SpotDetailProps = {
 };
 
 const SpotDetail = ({ spot, onClose }: SpotDetailProps) => {
+  const photo = photos[spot.id];
   return (
     <section className="detail">
-      <button className="modal-close" onClick={onClose} aria-label="閉じる">×</button>
+      <button className="modal-close" onClick={onClose} aria-label="閉じる">
+        ×
+      </button>
+      {photo && (
+        <>
+          <img className="detail-photo" src={photo.src} alt={spot.nameJp} />
+          <p className="photo-credit">
+            写真：
+            <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {photo.author} ({photo.license})
+            </a>
+          </p>
+        </>
+      )}
       <h2>{spot.nameJp}</h2>
       <p className={`judgement judgement-${spot.judgement}`}>
         {judgementLabel[spot.judgement]} {judgementText[spot.judgement]}
       </p>
       <p className="price">
-        {spot.judgement === "free"? (
-        "入場料： 無料"
-        ): (
-        <>通常料金：{formatPrice(spot.regularPrice, spot.currency)}</>
+        {spot.judgement === "free" ? (
+          "入場料： 無料"
+        ) : (
+          <>通常料金：{formatPrice(spot.regularPrice, spot.currency)}</>
         )}
       </p>
       {spot.studentPrice !== undefined && (

@@ -72,9 +72,7 @@ function App() {
             </nav>
             <ul className="city-list">
               {cities.map((city) => {
-                const citySpots = spots.filter(
-                  (spot) => city.id === spot.city,
-                );
+                const citySpots = spots.filter((spot) => city.id === spot.city);
                 return (
                   <li key={city.id} id={city.id} className="city">
                     <h2 className="city-heading">
@@ -89,7 +87,12 @@ function App() {
                           onClick={() => setSelectedSpot(spot)}
                         >
                           {photos[spot.id] && (
-                            <img className="spot-photo" src={photos[spot.id].src} alt={spot.nameJp} loading="lazy" />
+                            <img
+                              className="spot-photo"
+                              src={photos[spot.id].src}
+                              alt={spot.nameJp}
+                              loading="lazy"
+                            />
                           )}
                           <div className="spot-card-main">
                             <span className="spot-name">{spot.nameJp}</span>
@@ -117,6 +120,14 @@ function App() {
                 className="spot-card"
                 onClick={() => setSelectedSpot(spot)}
               >
+                {photos[spot.id] && (
+                  <img
+                    className="spot-photo"
+                    src={photos[spot.id].src}
+                    alt={spot.nameJp}
+                    loading="lazy"
+                  />
+                )}
                 <div className="spot-card-main">
                   <span className="spot-name">{spot.nameJp}</span>
                   <span className={`badge badge-${spot.judgement}`}>
