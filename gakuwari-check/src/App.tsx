@@ -24,6 +24,7 @@ const cityFlag = (spot: Spot) =>
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
   const [query, setQuery] = useState("");
+  const [isComposing, setIsComposing] = useState(false);
 
   const results = spots.filter(
     (spot) =>
@@ -57,9 +58,11 @@ function App() {
               className="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onCompositionStart={() => setIsComposing(true)}
+              onCompositionEnd={() => setIsComposing(false)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
             />
-            {query !== "" && results.length > 0 && (
+            {query !== "" && results.length > 0 && !isComposing && (
               <ul className="suggestions">
                 {results.slice(0, 5).map((spot) => (
                   <li
