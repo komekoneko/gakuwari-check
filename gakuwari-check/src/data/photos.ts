@@ -181,11 +181,11 @@ export const photos: Record<string, Photo> = {
     license: "CC BY-SA 2.5",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_-_Upper_level_1.jpg",
   },
-  "sagrada-familia": {
+    "sagrada-familia": {
     src: "/images/sagrada-familia.webp",
-    author: "Alvesgaspar",
+    author: "Rolafer",
     license: "CC BY-SA 4.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-10a.jpg",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_(Barcelona,_Espa%C3%B1a)_-_2011.JPG",
   },
   "park-guell": {
     src: "/images/park-guell.webp",
