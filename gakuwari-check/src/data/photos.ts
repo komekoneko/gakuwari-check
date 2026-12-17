@@ -8,11 +8,10 @@ export const photos: Record<string, Photo> = {
     license: "CC BY-SA 4.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
   },
-  "pantheon": {
+    "pantheon": {
     src: "/images/pantheon.webp",
-    author: "不明（Wikimedia Commons）",
-    license: "Public domain",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Pantheon_Rome.jpg",
+    author: "アプリ制作者",
+    license: "撮影",
   },
   "vatican-museums": {
     src: "/images/vatican-museums.webp",

@@ -5,7 +5,7 @@ export type Photo = {
   src: string;
   author: string;
   license: string;
-  sourceUrl: string
+  sourceUrl?: string
 }
 
 export type City = {
