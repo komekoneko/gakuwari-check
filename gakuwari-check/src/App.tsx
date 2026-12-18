@@ -26,10 +26,17 @@ function App() {
   const [query, setQuery] = useState("");
   const [isComposing, setIsComposing] = useState(false);
 
+  const q = query.toLowerCase();
+
   const results = spots.filter(
     (spot) =>
-      spot.nameJp.includes(query) ||
-      spot.aliases.some((alias) => alias.includes(query)),
+      spot.nameJp.includes(q) ||
+      spot.aliases.some((alias) =>
+        alias
+          .toLowerCase()
+          .split(" ")
+          .some((word) => word.startsWith(q)),
+      ),
   );
 
   const lastUpdated = spots
@@ -62,7 +69,7 @@ function App() {
               onCompositionEnd={() => setIsComposing(false)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
             />
-            {query !== "" && results.length > 0 && !isComposing && (
+            {q !== "" && results.length > 0 && !isComposing && (
               <ul className="suggestions">
                 {results.slice(0, 5).map((spot) => (
                   <li
