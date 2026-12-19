@@ -6,6 +6,7 @@ import judgementLabel, { judgementText } from "./constants";
 import SpotDetail from "./components/SpotDetail";
 import formatPrice from "./utils";
 import { photos } from "./data/photos";
+import { readings } from "./data/readings";
 
 // カードの右側に出す料金
 const cardPrice = (spot: Spot): string => {
@@ -24,6 +25,7 @@ const cityFlag = (spot: Spot) =>
 const normalize = (text: string) =>
   text
     .toLowerCase()
+    .replace("/・/g", "")
     .replace(/[\u3041-\u3096]/g, (ch) =>
       String.fromCharCode(ch.charCodeAt(0) + 0x60),
     );
@@ -39,7 +41,7 @@ function App() {
   const results = spots.filter(
     (spot) =>
       normalize(spot.nameJp).includes(q) ||
-      spot.aliases.some((alias) =>
+      [...spot.aliases, ...(readings[spot.id] ?? [])].some((alias) =>
         normalize(alias)
           .split(" ")
           .some((word) => word.startsWith(q)),
