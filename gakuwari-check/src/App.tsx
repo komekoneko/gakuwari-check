@@ -21,19 +21,26 @@ const cardPrice = (spot: Spot): string => {
 const cityFlag = (spot: Spot) =>
   cities.find((city) => city.id === spot.city)?.flag;
 
+const normalize = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[\u3041-\u3096]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) + 0x60),
+    );
+
 function App() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
   const [query, setQuery] = useState("");
   const [isComposing, setIsComposing] = useState(false);
 
-  const q = query.toLowerCase();
+  const typed = isComposing ? query.replace(/[a-z]+$/i, "") : query;
+  const q = normalize(typed);
 
   const results = spots.filter(
     (spot) =>
-      spot.nameJp.includes(q) ||
+      normalize(spot.nameJp).includes(q) ||
       spot.aliases.some((alias) =>
-        alias
-          .toLowerCase()
+        normalize(alias)
           .split(" ")
           .some((word) => word.startsWith(q)),
       ),
@@ -69,7 +76,7 @@ function App() {
               onCompositionEnd={() => setIsComposing(false)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
             />
-            {q !== "" && results.length > 0 && !isComposing && (
+            {q !== "" && results.length > 0 && (
               <ul className="suggestions">
                 {results.slice(0, 5).map((spot) => (
                   <li
@@ -91,7 +98,7 @@ function App() {
       </section>
 
       <main className="main">
-        {query === "" ? (
+        {q === "" ? (
           <>
             <nav className="city-nav">
               {cities.map((city) => (
