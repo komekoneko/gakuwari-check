@@ -38,15 +38,21 @@ function App() {
   const typed = isComposing ? query.replace(/[a-z]+$/i, "") : query;
   const q = normalize(typed);
 
-  const results = spots.filter(
-    (spot) =>
-      normalize(spot.nameJp).includes(q) ||
-      [...spot.aliases, ...(readings[spot.id] ?? [])].some((alias) =>
-        normalize(alias)
-          .split(" ")
-          .some((word) => word.startsWith(q)),
-      ),
-  );
+  const results = spots
+    .filter(
+      (spot) =>
+        normalize(spot.nameJp).includes(q) ||
+        [...spot.aliases, ...(readings[spot.id] ?? [])].some((alias) =>
+          normalize(alias)
+            .split(" ")
+            .some((word) => word.startsWith(q)),
+        ),
+    )
+    .sort(
+      (a, b) =>
+        Number(normalize(b.nameJp).startsWith(q)) -
+        Number(normalize(a.nameJp).startsWith(q)),
+    );
 
   const lastUpdated = spots
     .map((spot) => spot.checkedAt)
