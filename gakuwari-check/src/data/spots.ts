@@ -489,7 +489,7 @@ export const spots: Spot[] = [
   {
     id: "sagrada-familia",
     nameJp: "サグラダ・ファミリア",
-    aliases: ["サグラダファミリア", "Sagrada Familia", "Sagrada Família"],
+    aliases: ["サグラダファミリア", "Sagrada Familia", "Sagrada Família", "サクラダファミリア"],
     city: "barcelona",
     judgement: "available",
     regularPrice: 26,
