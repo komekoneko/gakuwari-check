@@ -14,7 +14,7 @@ function ContactForm() {
 
   return (
     <section id="contact" className="contact">
-      <h2 className="contact-title">情報を送る</h2>
+      <h2 className="contact-title">情報を送る（制作途中）</h2>
       <p className="contact-sub">
         現地で確認した学割の情報や、追加してほしい都市・名所を教えてください。
       </p>
