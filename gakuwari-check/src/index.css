@@ -131,7 +131,9 @@ body {
   color: #4a5568;
   text-decoration: none;
   border-bottom: 3px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .city-nav a:hover {
@@ -190,7 +192,10 @@ body {
   border: 1px solid #e6eaf0;
   border-radius: 12px;
   cursor: pointer;
-  transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s,
+    border-color 0.15s;
 }
 
 .spot-card:hover {
@@ -386,13 +391,23 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-up {
-  from { transform: translateY(24px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /* ===== PC ===== */
@@ -512,4 +527,35 @@ body {
   flex: 1;
   font-weight: 600;
   font-size: 0.95rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.header-link {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d4ed8;
+  text-decoration: none;
+  border: 1px solid #1d4ed8;
+  border-radius: 999px;
+}
+
+.header-link:hover {
+  color: #fff;
+  background: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .last-updated {
+    display: none;
+  }
 }

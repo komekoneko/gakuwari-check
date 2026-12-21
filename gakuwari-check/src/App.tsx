@@ -1,6 +1,7 @@
 import { spots } from "./data/spots";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Link } from "react-router";
 import Home from "./pages/Home";
+import Contact from "./pages/Contact";
 
 function App() {
   const lastUpdated = spots
@@ -12,13 +13,21 @@ function App() {
     <div className="app">
       <header className="site-header">
         <div className="site-header-inner">
-          <span className="logo">🎓 ヨーロッパ学割チェッカー</span>
-          <span className="last-updated">最終更新 {lastUpdated}</span>
+          <Link to="/" className="logo">
+            🎓 ヨーロッパ学割チェッカー
+          </Link>
+          <div className="header-right">
+            <span className="last-updated">最終更新 {lastUpdated}</span>
+            <Link to="/contact" className="header-link">
+              問い合わせ
+            </Link>
+          </div>
         </div>
       </header>
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </div>
   );
