@@ -16,7 +16,7 @@ function App() {
           <Link to="/" className="logo">
             🎓 ヨーロッパ学割チェッカー
           </Link>
-          <div className="header-right">
+          <div className="header-ripght">
             <span className="last-updated">最終更新 {lastUpdated}</span>
             <Link to="/contact" className="header-link">
               問い合わせ
