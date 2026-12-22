@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { spots } from "../data/spots";
 
 const ENDPOINT = "https://formspree.io/f/xvkrwoqr";
@@ -12,6 +12,45 @@ function ContactForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (message.trim() === "") {
+      return;
+    }
+    setStatus("sending");
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          type,
+          spot: spotName,
+          message,
+          visitedAt,
+          email,
+        }),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setType("info");
+        setSpotName("");
+        setMessage("");
+        setVisitedAt("");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="contact">
       <h2 className="contact-title">情報を送る（制作途中）</h2>
@@ -19,7 +58,7 @@ function ContactForm() {
         現地で確認した学割の情報や、追加してほしい都市・名所を教えてください。
       </p>
 
-      <form className="contact-form">
+      <form className="contact-form" onSubmit={handleSubmit}>
         <label className="field">
           <span className="field-label">種類</span>
           <select
@@ -82,7 +121,11 @@ function ContactForm() {
           />
         </label>
 
-        <button type="submit" className="contact-submit">
+        <button
+          type="submit"
+          className="contact-submit"
+          disabled={status === "sending"}
+        >
           送信する
         </button>
       </form>
