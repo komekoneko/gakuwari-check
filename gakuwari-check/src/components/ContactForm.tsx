@@ -58,6 +58,8 @@ function ContactForm() {
     }
   };
 
+  const THIS_MONTH = new Date().toISOString().slice(0, 7);
+
   return (
     <div className="contact-card">
       <form className="contact-form" onSubmit={handleSubmit}>
@@ -105,7 +107,10 @@ function ContactForm() {
               type="month"
               name="visitedAt"
               value={visitedAt}
-              onChange={(e) => setVisitedAt(e.target.value)}
+              min={"2020-01"}
+              max={THIS_MONTH}
+              onChange={(e) => setVisitedAt(e.target.value)
+              }
             />
           </label>
         </div>
