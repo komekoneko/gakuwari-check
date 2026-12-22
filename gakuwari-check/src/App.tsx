@@ -1,5 +1,5 @@
 import { spots } from "./data/spots";
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link, NavLink } from "react-router";
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 
@@ -18,9 +18,20 @@ function App() {
           </Link>
           <div className="header-ripght">
             <span className="last-updated">最終更新 {lastUpdated}</span>
-            <Link to="/contact" className="header-link">
-              問い合わせ
-            </Link>
+            <NavLink to="/contact" className="header-link">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              お問い合わせ
+            </NavLink>
           </div>
         </div>
       </header>

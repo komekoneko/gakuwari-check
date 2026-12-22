@@ -4,6 +4,13 @@ import { spots } from "../data/spots";
 const ENDPOINT = "https://formspree.io/f/xvkrwoqr";
 type Status = "idle" | "sending" | "success" | "error";
 
+const TYPES = [
+  { value: "info", label: "情報提供" },
+  { value: "fix", label: "誤りの指摘" },
+  { value: "request", label: "都市・名所の追加リクエスト" },
+  { value: "other", label: "その他" },
+];
+
 function ContactForm() {
   const [type, setType] = useState("info");
   const [spotName, setSpotName] = useState("");
@@ -52,90 +59,110 @@ function ContactForm() {
   };
 
   return (
-    <section id="contact" className="contact">
-      <h2 className="contact-title">情報を送る</h2>
-      <p className="contact-sub">
-        現地で確認した学割の情報や、追加してほしい都市・名所を教えてください。
-      </p>
-
+    <div className="contact-card">
       <form className="contact-form" onSubmit={handleSubmit}>
-        <label className="field">
-          <span className="field-label">種類</span>
-          <select
-            name="type"
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-          >
-            <option value="info">情報提供</option>
-            <option value="fix">誤りの指摘</option>
-            <option value="request">都市・名所の追加リクエスト</option>
-            <option value="other">その他</option>
-          </select>
-        </label>
-
-        <label className="field">
-          <span className="field-label">名所（任意）</span>
-          <select
-            name="spot"
-            value={spotName}
-            onChange={(e) => setSpotName(e.target.value)}
-          >
-            <option value="">選択しない</option>
-            {spots.map((spot) => (
-              <option key={spot.id} value={spot.nameJp}>
-                {spot.nameJp}
-              </option>
+        <div className="field">
+          <span className="field-label">お問い合わせの種類</span>
+          <div className="type-tabs">
+            {TYPES.map((t) => (
+              <button
+                key={t.value}
+                type="button"
+                className={`type-tab ${type === t.value ? "active" : ""}`}
+                aria-pressed={type === t.value}
+                onClick={() => setType(t.value)}
+              >
+                {t.label}
+              </button>
             ))}
-          </select>
-        </label>
+          </div>
+        </div>
+
+        <div className="field-row">
+          <label className="field">
+            <span className="field-label">
+              名所<span className="field-optional">任意</span>
+            </span>
+            <select
+              name="spot"
+              value={spotName}
+              onChange={(e) => setSpotName(e.target.value)}
+            >
+              <option value="">選択しない</option>
+              {spots.map((spot) => (
+                <option key={spot.id} value={spot.nameJp}>
+                  {spot.nameJp}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="field">
+            <span className="field-label">
+              訪れた時期<span className="field-optional">任意</span>
+            </span>
+            <input
+              type="month"
+              name="visitedAt"
+              value={visitedAt}
+              onChange={(e) => setVisitedAt(e.target.value)}
+            />
+          </label>
+        </div>
 
         <label className="field">
-          <span className="field-label">内容（必須）</span>
+          <span className="field-label">
+            内容<span className="field-required">必須</span>
+          </span>
           <textarea
             name="message"
-            rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-          />
-        </label>
-
-        <label className="field">
-          <span className="field-label">訪れた時期（任意）</span>
-          <input
-            type="month"
-            name="visitedAt"
-            value={visitedAt}
-            onChange={(e) => setVisitedAt(e.target.value)}
+            placeholder="例：サグラダ・ファミリアの窓口で日本の学生証を見せたら、学生料金で入れました"
           />
         </label>
 
         <label className="field">
           <span className="field-label">
-            メールアドレス（任意・返信が必要な場合）
+            メールアドレス<span className="field-optional">任意</span>
           </span>
           <input
             type="email"
             name="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="example@mail.com"
           />
+          <p className="field-hint">返信が必要な場合のみ入力してください</p>
         </label>
 
-        <button
-          type="submit"
-          className="contact-submit"
-          disabled={status === "sending"}
-        >
-          {status === "sending" ? "送信中…": "送信する"}
-        </button>
         {status === "success" && (
-            <p className="contact-status success">送信しました。ありがとうございます！</p>
+          <p className="contact-status success">
+            送信しました。ありがとうございます！
+          </p>
         )}
         {status === "error" && (
-            <p className="contact-status error">送信に失敗しました。時間をおいてもう一度お試しください。</p>
+          <p className="contact-status error">
+            送信に失敗しました。時間をおいてもう一度お試しください。
+          </p>
         )}
+
+        <div className="contact-footer">
+          <p className="contact-note">
+            いただいた情報は、内容を確認したうえでサイトに反映します。
+            <br />
+            メールアドレスは返信以外には使用しません。
+          </p>
+          <button
+            type="submit"
+            className="contact-submit"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? "送信中…" : "送信する"}
+          </button>
+        </div>
       </form>
-    </section>
+    </div>
   );
 }
 

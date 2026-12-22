@@ -529,6 +529,7 @@ body {
   font-size: 0.95rem;
 }
 
+/* ===== ヘッダー右側 ===== */
 .header-right {
   display: flex;
   align-items: center;
@@ -540,22 +541,282 @@ body {
 }
 
 .header-link {
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
   font-size: 14px;
-  font-weight: 700;
-  color: #1d4ed8;
+  font-weight: 600;
+  color: #1f2937;
   text-decoration: none;
-  border: 1px solid #1d4ed8;
-  border-radius: 999px;
+  border-radius: 6px;
+  transition: background 0.15s;
 }
 
-.header-link:hover {
-  color: #fff;
-  background: #1d4ed8;
+.header-link:hover,
+.header-link.active {
+  background: #eef2f7;
+}
+
+.header-link svg {
+  width: 18px;
+  height: 18px;
 }
 
 @media (max-width: 480px) {
   .last-updated {
     display: none;
   }
+}
+
+/* ===== 問い合わせページ ===== */
+.page-hero {
+  padding: 40px 20px 88px;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.page-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.page-hero-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.page-hero-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-main {
+  max-width: 720px;
+  margin: -56px auto 64px;
+  padding: 0 16px;
+}
+
+.contact-card {
+  padding: 28px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+@media (min-width: 640px) {
+  .contact-card {
+    padding: 36px 40px;
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.field-required,
+.field-optional {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.field-required {
+  color: #fff;
+  background: #dc2626;
+}
+
+.field-optional {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.field-row {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 種類のタブ */
+.type-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.type-tab {
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.type-tab:hover {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.type-tab.active {
+  color: #fff;
+  background: #0f172a;
+  border-color: #0f172a;
+}
+
+/* 入力欄 */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+
+.field textarea {
+  height: auto;
+  min-height: 150px;
+  padding: 12px 14px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #98a2b3;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #1d4ed8;
+  outline: 1px solid #1d4ed8;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* 送信エリア */
+.contact-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid #eef0f3;
+}
+
+@media (min-width: 640px) {
+  .contact-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.contact-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.contact-submit {
+  width: 100%;
+  height: 48px;
+  padding: 0 40px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .contact-submit {
+    width: auto;
+  }
+}
+
+.contact-submit:hover {
+  background: #1e40af;
+}
+
+.contact-submit:disabled {
+  background: #98a2b3;
+  cursor: not-allowed;
+}
+
+/* 送信結果 */
+.contact-status {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.contact-status.success {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.contact-status.error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
 }
