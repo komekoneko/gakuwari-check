@@ -53,7 +53,7 @@ function ContactForm() {
 
   return (
     <section id="contact" className="contact">
-      <h2 className="contact-title">情報を送る（制作途中）</h2>
+      <h2 className="contact-title">情報を送る</h2>
       <p className="contact-sub">
         現地で確認した学割の情報や、追加してほしい都市・名所を教えてください。
       </p>
@@ -126,8 +126,14 @@ function ContactForm() {
           className="contact-submit"
           disabled={status === "sending"}
         >
-          送信する
+          {status === "sending" ? "送信中…": "送信する"}
         </button>
+        {status === "success" && (
+            <p className="contact-status success">送信しました。ありがとうございます！</p>
+        )}
+        {status === "error" && (
+            <p className="contact-status error">送信に失敗しました。時間をおいてもう一度お試しください。</p>
+        )}
       </form>
     </section>
   );
