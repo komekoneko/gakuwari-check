@@ -156,7 +156,7 @@ function ContactForm() {
           <button
             type="submit"
             className="contact-submit"
-            disabled={status === "sending"}
+            disabled={status === "sending" || message.trim() === ""}
           >
             {status === "sending" ? "送信中…" : "送信する"}
           </button>
