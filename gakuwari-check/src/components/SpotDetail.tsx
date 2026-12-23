@@ -3,6 +3,7 @@ import judgementLabel from "../constants";
 import { judgementText } from "../constants";
 import formatPrice from "../utils";
 import { photos } from "../data/photos";
+import { Link } from "react-router";
 
 type SpotDetailProps = {
   spot: Spot;
@@ -55,6 +56,7 @@ const SpotDetail = ({ spot, onClose }: SpotDetailProps) => {
       </p>
       <p className="checked-at">確認日：{spot.checkedAt}</p>
       <p className="note">最新の情報は公式サイトで確認してください</p>
+      <Link to={`/contact?type=fix&spot=${spot.id}`} className="report-link" >この情報の誤りを報告する</Link>
     </section>
   );
 };

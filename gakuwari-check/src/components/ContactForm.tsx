@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { spots } from "../data/spots";
+import { useSearchParams } from "react-router";
 
 const ENDPOINT = "https://formspree.io/f/xvkrwoqr";
 type Status = "idle" | "sending" | "success" | "error";
@@ -11,9 +12,15 @@ const TYPES = [
   { value: "other", label: "その他" },
 ];
 
+const THIS_MONTH = new Date().toISOString().slice(0, 7);
+
 function ContactForm() {
-  const [type, setType] = useState("info");
-  const [spotName, setSpotName] = useState("");
+  const [searchParams] = useSearchParams();
+  const spotId = searchParams.get("spot");
+  const [type, setType] = useState(searchParams.get("type") ?? "info");
+  const [spotName, setSpotName] = useState(
+    spots.find((spot) => spot.id === spotId)?.nameJp ?? "",
+  );
   const [message, setMessage] = useState("");
   const [visitedAt, setVisitedAt] = useState("");
   const [email, setEmail] = useState("");
@@ -57,8 +64,6 @@ function ContactForm() {
       setStatus("error");
     }
   };
-
-  const THIS_MONTH = new Date().toISOString().slice(0, 7);
 
   return (
     <div className="contact-card">
@@ -109,8 +114,7 @@ function ContactForm() {
               value={visitedAt}
               min={"2020-01"}
               max={THIS_MONTH}
-              onChange={(e) => setVisitedAt(e.target.value)
-              }
+              onChange={(e) => setVisitedAt(e.target.value)}
             />
           </label>
         </div>

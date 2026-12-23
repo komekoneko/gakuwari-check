@@ -820,3 +820,19 @@ body {
   background: #fef2f2;
   border: 1px solid #fecaca;
 }
+/* 誤りの報告リンク */
+.detail .report-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  text-decoration: underline;
+  background: none;
+}
+
+.detail .report-link:hover {
+  color: #1d4ed8;
+  background: none;
+}
