@@ -2,22 +2,10 @@ import { useState } from "react";
 import { cities } from "../data/cities";
 import { spots } from "../data/spots";
 import type { Spot } from "../types";
-import judgementLabel, { judgementText } from "../constants";
+import judgementLabel from "../constants";
 import SpotDetail from "../components/SpotDetail";
-import formatPrice from "../utils";
-import { photos } from "../data/photos";
 import { readings } from "../data/readings";
-
-// カードの右側に出す料金
-const cardPrice = (spot: Spot): string => {
-  if (spot.judgement === "free") {
-    return "無料";
-  }
-  if (spot.studentPrice !== undefined) {
-    return `学生 ${formatPrice(spot.studentPrice, spot.currency)}`;
-  }
-  return formatPrice(spot.regularPrice, spot.currency);
-};
+import SpotCard from "../components/SpotCard";
 
 const cityFlag = (spot: Spot) =>
   cities.find((city) => city.id === spot.city)?.flag;
@@ -114,28 +102,11 @@ function Home() {
                     </h2>
                     <ul className="spot-grid">
                       {citySpots.map((spot) => (
-                        <li
+                        <SpotCard
                           key={spot.id}
-                          className="spot-card"
-                          onClick={() => setSelectedSpot(spot)}
-                        >
-                          {photos[spot.id] && (
-                            <img
-                              className="spot-photo"
-                              src={photos[spot.id].src}
-                              alt={spot.nameJp}
-                              loading="lazy"
-                            />
-                          )}
-                          <div className="spot-card-main">
-                            <span className="spot-name">{spot.nameJp}</span>
-                            <span className={`badge badge-${spot.judgement}`}>
-                              {judgementLabel[spot.judgement]}{" "}
-                              {judgementText[spot.judgement]}
-                            </span>
-                          </div>
-                          <span className="spot-price">{cardPrice(spot)}</span>
-                        </li>
+                          spot={spot}
+                          onSelect={setSelectedSpot}
+                        />
                       ))}
                     </ul>
                   </li>
@@ -148,28 +119,7 @@ function Home() {
         ) : (
           <ul className="spot-grid">
             {results.map((spot) => (
-              <li
-                key={spot.id}
-                className="spot-card"
-                onClick={() => setSelectedSpot(spot)}
-              >
-                {photos[spot.id] && (
-                  <img
-                    className="spot-photo"
-                    src={photos[spot.id].src}
-                    alt={spot.nameJp}
-                    loading="lazy"
-                  />
-                )}
-                <div className="spot-card-main">
-                  <span className="spot-name">{spot.nameJp}</span>
-                  <span className={`badge badge-${spot.judgement}`}>
-                    {judgementLabel[spot.judgement]}{" "}
-                    {judgementText[spot.judgement]}
-                  </span>
-                </div>
-                <span className="spot-price">{cardPrice(spot)}</span>
-              </li>
+              <SpotCard key={spot.id} spot={spot} onSelect={setSelectedSpot} />
             ))}
           </ul>
         )}
