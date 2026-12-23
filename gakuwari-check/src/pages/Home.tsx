@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { cities } from "../data/cities";
 import { spots } from "../data/spots";
 import type { Spot } from "../types";
@@ -22,6 +22,7 @@ function Home() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
   const [query, setQuery] = useState("");
   const [isComposing, setIsComposing] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const typed = isComposing ? query.replace(/[a-z]+$/i, "") : query;
   const q = normalize(typed);
@@ -42,6 +43,19 @@ function Home() {
         Number(normalize(a.nameJp).startsWith(q)),
     );
 
+  const count = Math.min(results.length, 5);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex(Math.min(activeIndex + 1, count - 1));
+    }
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex(Math.max(activeIndex - 1, -1));
+    }
+  };
+
   return (
     <>
       <section className="hero">
@@ -55,10 +69,14 @@ function Home() {
             <input
               className="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIndex(-1);
+              }}
               onCompositionStart={() => setIsComposing(true)}
               onCompositionEnd={() => setIsComposing(false)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
+              onKeyDown={handleKeyDown}
             />
             {q !== "" && results.length > 0 && (
               <ul className="suggestions">
