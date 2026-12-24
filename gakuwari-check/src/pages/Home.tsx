@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { cities } from "../data/cities";
 import { spots } from "../data/spots";
 import { type Judgement, type Spot } from "../types";
-import judgementLabel, {judgementText} from "../constants";
+import judgementLabel, { judgementText } from "../constants";
 import SpotDetail from "../components/SpotDetail";
 import { readings } from "../data/readings";
 import SpotCard from "../components/SpotCard";
@@ -18,13 +18,13 @@ const normalize = (text: string) =>
       String.fromCharCode(ch.charCodeAt(0) + 0x60),
     );
 
-  const FILTERS: (Judgement | "all")[] = [
-    "all",
-    "available",
-    "conditional",
-    "free",
-    "unavailable"
-  ];
+const FILTERS: (Judgement | "all")[] = [
+  "all",
+  "available",
+  "conditional",
+  "free",
+  "unavailable",
+];
 
 function Home() {
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
@@ -133,18 +133,27 @@ function Home() {
             <div className="filter-bar">
               {FILTERS.map((f) => (
                 <button
-                key={f}
-                type="button"
-                className={f === filter ? "filter-chip active" : "filter-chip"}
-                onClick={() => setFilter(f)}
+                  key={f}
+                  type="button"
+                  className={
+                    f === filter ? "filter-chip active" : "filter-chip"
+                  }
+                  onClick={() => setFilter(f)}
                 >
-                  {f === "all"? "すべて" : `${judgementLabel[f]} ${judgementText[f]} `}
+                  {f === "all"
+                    ? "すべて"
+                    : `${judgementLabel[f]} ${judgementText[f]}`}
                 </button>
               ))}
             </div>
             <ul className="city-list">
               {cities.map((city) => {
-                const citySpots = spots.filter((spot) => city.id === spot.city);
+                const citySpots = spots.filter(
+                  (spot) =>
+                    city.id === spot.city &&
+                    (filter === "all" || spot.judgement === filter),
+                );
+                if (citySpots.length === 0) return null;
                 return (
                   <li key={city.id} id={city.id} className="city">
                     <h2 className="city-heading">

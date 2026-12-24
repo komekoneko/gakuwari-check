@@ -839,3 +839,35 @@ body {
   color: #1d4ed8;
   background: none;
 }
+/* ===== 判定の絞り込み ===== */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 16px 16px 4px;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.filter-chip.active {
+  color: #fff;
+  background: #0f172a;
+  border-color: #0f172a;
+}
