@@ -23,6 +23,7 @@ function Home() {
   const [query, setQuery] = useState("");
   const [isComposing, setIsComposing] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [isOpen, setIsOpen] = useState(true);
 
   const typed = isComposing ? query.replace(/[a-z]+$/i, "") : query;
   const q = normalize(typed);
@@ -46,6 +47,8 @@ function Home() {
   const count = Math.min(results.length, 5);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
+
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex(Math.min(activeIndex + 1, count - 1));
@@ -53,6 +56,12 @@ function Home() {
     if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex(Math.max(activeIndex - 1, -1));
+    }
+    if (e.key === "Enter" && activeIndex !== -1) {
+      setSelectedSpot(results[activeIndex]);
+    }
+    if (e.key === "Escape") {
+      setIsOpen(false);
     }
   };
 
@@ -72,18 +81,21 @@ function Home() {
               onChange={(e) => {
                 setQuery(e.target.value);
                 setActiveIndex(-1);
+                setIsOpen(true);
               }}
               onCompositionStart={() => setIsComposing(true)}
               onCompositionEnd={() => setIsComposing(false)}
               placeholder="観光名所を検索（例：コロッセオ、Louvre）"
               onKeyDown={handleKeyDown}
             />
-            {q !== "" && results.length > 0 && (
+            {q !== "" && results.length > 0 && isOpen && (
               <ul className="suggestions">
                 {results.slice(0, 5).map((spot, index) => (
                   <li
                     key={spot.id}
-                    className= {index === activeIndex ? "suggestion active" : "suggestion"} 
+                    className={
+                      index === activeIndex ? "suggestion active" : "suggestion"
+                    }
                     onClick={() => setSelectedSpot(spot)}
                   >
                     <span className="suggestion-flag">{cityFlag(spot)}</span>
