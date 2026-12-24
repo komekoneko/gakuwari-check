@@ -518,6 +518,9 @@ body {
 .suggestion:hover {
   background: #f0f5ff;
 }
+.suggestion.active {
+  background: #f0f5ff;
+}
 
 .suggestion-flag {
   font-size: 1.1rem;

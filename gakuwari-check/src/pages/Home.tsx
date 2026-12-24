@@ -80,10 +80,10 @@ function Home() {
             />
             {q !== "" && results.length > 0 && (
               <ul className="suggestions">
-                {results.slice(0, 5).map((spot) => (
+                {results.slice(0, 5).map((spot, index) => (
                   <li
                     key={spot.id}
-                    className="suggestion"
+                    className= {index === activeIndex ? "suggestion active" : "suggestion"} 
                     onClick={() => setSelectedSpot(spot)}
                   >
                     <span className="suggestion-flag">{cityFlag(spot)}</span>
