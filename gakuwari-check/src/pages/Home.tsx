@@ -53,6 +53,10 @@ function Home() {
         Number(normalize(a.nameJp).startsWith(q)),
     );
 
+  const filteredSpots = spots.filter(
+    (spot) => filter === "all" || spot.judgement === filter,
+  );
+
   const count = Math.min(results.length, 5);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -124,7 +128,9 @@ function Home() {
         {q === "" ? (
           <>
             <nav className="city-nav">
-              {cities.map((city) => (
+              {cities
+              .filter((city) => filteredSpots.some((spot) => spot.city === city.id))
+              .map((city) => (
                 <a href={`#${city.id}`} key={city.id}>
                   {city.flag} {city.nameJp}
                 </a>
@@ -148,10 +154,8 @@ function Home() {
             </div>
             <ul className="city-list">
               {cities.map((city) => {
-                const citySpots = spots.filter(
-                  (spot) =>
-                    city.id === spot.city &&
-                    (filter === "all" || spot.judgement === filter),
+                const citySpots = filteredSpots.filter(
+                  (spot) => city.id === spot.city,
                 );
                 if (citySpots.length === 0) return null;
                 return (
