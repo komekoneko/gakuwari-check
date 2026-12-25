@@ -838,36 +838,99 @@ body {
 .detail .report-link:hover {
   color: #1d4ed8;
   background: none;
-}
-/* ===== 判定の絞り込み ===== */
+} /* ===== 判定の絞り込み ===== */
 .filter-bar {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e6eaf0;
+}
+
+.filter-title {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4a5568;
+}
+
+.filter-group {
+  display: flex;
+  gap: 6px;
   overflow-x: auto;
-  margin: 0 -16px;
-  padding: 16px 16px 4px;
 }
 
 .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
-  padding: 8px 14px;
+  padding: 6px 12px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: #1f2937;
+  color: #334155;
   background: #fff;
   border: 1px solid #d0d5dd;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
 }
 
 .filter-chip:hover {
-  color: #1d4ed8;
   border-color: #1d4ed8;
 }
 
 .filter-chip.active {
-  color: #fff;
-  background: #0f172a;
-  border-color: #0f172a;
+  color: #1d4ed8;
+  background: #eef4ff;
+  border-color: #1d4ed8;
+}
+
+.filter-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-available {
+  background: #13794a;
+}
+.dot-conditional {
+  background: #d99a00;
+}
+.dot-free {
+  background: #1d4ed8;
+}
+.dot-unavailable {
+  background: #b42318;
+}
+
+.filter-chip .num {
+  font-weight: 500;
+  color: #8a94a6;
+}
+
+.filter-chip.active .num {
+  color: #1d4ed8;
+}
+
+.filter-result {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: #8a94a6;
+}
+
+@media (max-width: 640px) {
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-result {
+    display: none;
+  }
 }

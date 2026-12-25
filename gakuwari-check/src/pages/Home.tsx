@@ -129,28 +129,36 @@ function Home() {
           <>
             <nav className="city-nav">
               {cities
-              .filter((city) => filteredSpots.some((spot) => spot.city === city.id))
-              .map((city) => (
-                <a href={`#${city.id}`} key={city.id}>
-                  {city.flag} {city.nameJp}
-                </a>
-              ))}
+                .filter((city) =>
+                  filteredSpots.some((spot) => spot.city === city.id),
+                )
+                .map((city) => (
+                  <a href={`#${city.id}`} key={city.id}>
+                    {city.flag} {city.nameJp}
+                  </a>
+                ))}
             </nav>
             <div className="filter-bar">
-              {FILTERS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  className={
-                    f === filter ? "filter-chip active" : "filter-chip"
-                  }
-                  onClick={() => setFilter(f)}
-                >
-                  {f === "all"
-                    ? "すべて"
-                    : `${judgementLabel[f]} ${judgementText[f]}`}
-                </button>
-              ))}
+              <span className="filter-title">学割</span>
+              <div className="filter-group">
+                {FILTERS.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    className={
+                      f === filter ? "filter-chip active" : "filter-chip"
+                    }
+                    onClick={() => setFilter(f)}
+                  >
+                    {f !== "all" && <span className={`dot dot-${f}`} />}
+                    {f === "all" ? "すべて" : judgementText[f]}
+                    <span className="num">{/* ここに件数 */}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="filter-result">
+                {filteredSpots.length}件の名所
+              </span>
             </div>
             <ul className="city-list">
               {cities.map((city) => {
