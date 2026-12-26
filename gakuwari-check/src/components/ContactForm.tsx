@@ -12,7 +12,15 @@ const TYPES = [
   { value: "other", label: "その他" },
 ];
 
-const THIS_MONTH = new Date().toISOString().slice(0, 7);
+const now = new Date();
+const THIS_YEAR = now.getFullYear();
+const CURRENT_MONTH = now.getMonth() + 1;
+
+const YEARS = Array.from(
+  { length: THIS_YEAR - 2020 + 1 },
+  (_, i) => THIS_YEAR - i,
+);
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 function ContactForm() {
   const [searchParams] = useSearchParams();
@@ -22,9 +30,14 @@ function ContactForm() {
     spots.find((spot) => spot.id === spotId)?.nameJp ?? "",
   );
   const [message, setMessage] = useState("");
-  const [visitedAt, setVisitedAt] = useState("");
+  const [visitedYear, setVisitedYear] = useState("");
+  const [visitedMonth, setVisitedMonth] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+
+  const visitedAt = visitedYear
+    ? `${visitedYear}年${visitedMonth ? `${visitedMonth}月` : ""}`
+    : "";
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,7 +68,8 @@ function ContactForm() {
         setType("info");
         setSpotName("");
         setMessage("");
-        setVisitedAt("");
+        setVisitedMonth("");
+        setVisitedYear("");
         setEmail("");
       } else {
         setStatus("error");
@@ -104,19 +118,49 @@ function ContactForm() {
             </select>
           </label>
 
-          <label className="field">
+          <div className="field">
             <span className="field-label">
               訪れた時期<span className="field-optional">任意</span>
             </span>
-            <input
-              type="month"
-              name="visitedAt"
-              value={visitedAt}
-              min={"2020-01"}
-              max={THIS_MONTH}
-              onChange={(e) => setVisitedAt(e.target.value)}
-            />
-          </label>
+            <div className="date-selects">
+              <select
+                value={visitedYear}
+                onChange={(e) => {
+                  setVisitedYear(e.target.value);
+                  if (
+                    e.target.value === String(THIS_YEAR) &&
+                    Number(visitedMonth) > CURRENT_MONTH
+                  ) {
+                    setVisitedMonth("");
+                  }
+                }}
+                aria-label="訪れた年"
+              >
+                <option value="">年</option>
+                {YEARS.map((year) => (
+                  <option value={year} key={year}>
+                    {year}年
+                  </option>
+                ))}
+              </select>
+              <select
+                value={visitedMonth}
+                onChange={(e) => setVisitedMonth(e.target.value)}
+                aria-label="訪れた月"
+              >
+                <option value="">月</option>
+                {MONTHS.filter((month) =>
+                  visitedYear === String(THIS_YEAR)
+                    ? month <= CURRENT_MONTH
+                    : true,
+                ).map((month) => (
+                  <option key={month} value={month}>
+                    {month}月
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
 
         <label className="field">
