@@ -1,4 +1,4 @@
-export type CityId = 'london' | 'paris' | 'rome' | 'venice' | 'barcelona';
+export type CityId = 'london' | 'paris' | 'rome' | 'venice' | 'barcelona' | 'florence';
 export type Judgement = 'available' | 'conditional' | 'unavailable' | 'free';
 export type Currency = 'EUR' | 'GBP';
 export type Photo = {

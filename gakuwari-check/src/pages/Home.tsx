@@ -84,7 +84,7 @@ function Home() {
         <div className="hero-inner">
           <h1 className="hero-title">その学割、日本人も使える？</h1>
           <p className="hero-sub">
-            ヨーロッパ5都市の観光名所を、日本人学生の目線でチェック
+            ヨーロッパ6都市の観光名所を、日本人学生の目線でチェック
           </p>
           <div className="search-box">
             <span className="search-icon">🔍</span>

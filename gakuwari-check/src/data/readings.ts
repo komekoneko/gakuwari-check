@@ -8,7 +8,10 @@ export const readings: Record<string, string[]> = {
   "big-ben": ["びっぐべん"],
   "national-gallery": ["なしょなるぎゃらりー"],
   "london-eye": ["ろんどんあい"],
-  "natural-history-museum": ["しぜんしはくぶつかん", "ろんどんしぜんしはくぶつかん"],
+  "natural-history-museum": [
+    "しぜんしはくぶつかん",
+    "ろんどんしぜんしはくぶつかん",
+  ],
   // パリ
   louvre: ["るーぶるびじゅつかん"],
   "eiffel-tower": ["えっふぇるとう"],
@@ -42,4 +45,11 @@ export const readings: Record<string, string[]> = {
   "doges-palace": ["どぅかーれきゅうでん"],
   "gallerie-accademia": ["あかでみあびじゅつかん"],
   "st-marks-basilica": ["さんまるこじいん", "さんまるこだいせいどう"],
+  // フィレンツェ
+  uffizi: ["うふぃつぃびじゅつかん"],
+  "galleria-accademia-florence": ["あかでみあびじゅつかん", "だびでぞう"],
+  "santa-maria-del-fiore": ["さんたまりあだいせいどう", "どぅおも"],
+  "palazzo-pitti": ["ぴってぃきゅうでん"],
+  "palazzo-vecchio": ["べっきおきゅうでん"],
+  "santa-croce": ["さんたくろーちぇせいどう"],
 };
