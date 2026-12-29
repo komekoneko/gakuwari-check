@@ -260,14 +260,42 @@ export const photos: Record<string, Photo> = {
     license: "CC BY-SA 3.0 es",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:MNAC_Barcelona.jpg",
   },
-  uffizi: { 
+  uffizi: {
     src: "/images/uffizi.webp",
     author: "こねるねこ",
-    license: "撮影" 
+    license: "撮影",
   },
   "santa-maria-del-fiore": {
     src: "/images/santa-maria-del-fiore.webp",
     author: "こねるねこ",
     license: "撮影",
+  },
+  "galleria-accademia-florence": {
+    src: "/images/galleria-accademia-florence.webp",
+    author: "Jörg Bittner Unna",
+    license: "CC BY 3.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU004.jpg",
+  },
+  "palazzo-pitti": {
+    src: "/images/palazzo-pitti.webp",
+    author: "Yanko Malinov",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Southern_facade_of_Palazzo_Pitti.jpg",
+  },
+  "palazzo-vecchio": {
+    src: "/images/palazzo-vecchio-low.webp",
+    author: "Francesco Bini",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg",
+  },
+  "santa-croce": {
+    src: "/images/santa-croce.webp",
+    author: "Rhododendrites",
+    license: "CC BY-SA 4.0",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Croce_(12437).jpg",
   },
 };

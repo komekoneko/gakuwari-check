@@ -28,7 +28,7 @@ export const cities: City[] = [
   },
   { 
     id: "florence",
-    nameJp: "フィレンツェ（製作中）",
+    nameJp: "フィレンツェ",
      flag: "🇮🇹" 
   },
 ];
